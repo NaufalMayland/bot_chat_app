@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'package:abot_chat_client/services/chat_bot_matcher.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -12,11 +13,16 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  static const _lightChatBackground = Color(0xFFECE5DD);
+  static const _darkChatBackground = Color(0xFF121B22);
+  static const _headerBackground = Color(0xFF075E54);
+
   final _messageController = TextEditingController();
   final _messageFocusNode = FocusNode();
   final _scrollController = ScrollController();
   final _random = Random();
-  late final Future<Map<String, List<String>>> _botResponsesFuture;
+  late final Future<ChatBotMatcher> _botMatcherFuture;
+  bool _isDarkMode = false;
 
   final List<_ChatMessage> _messages = [
     const _ChatMessage(
@@ -41,7 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    _botResponsesFuture = _loadBotResponses();
+    _botMatcherFuture = _loadBotMatcher();
   }
 
   @override
@@ -66,10 +72,10 @@ class _HomeScreenState extends State<HomeScreen> {
     _focusMessageInput();
 
     try {
-      final responses = await _botResponsesFuture;
+      final matcher = await _botMatcherFuture;
       if (!mounted) return;
 
-      final options = _findResponseOptions(responses, _normalizeInput(text));
+      final options = matcher.findBestMatch(text)?.responses;
       final response = options == null
           ? 'Maaf, aku belum menemukan jawaban untuk perintah itu.'
           : options[_random.nextInt(options.length)];
@@ -90,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  Future<Map<String, List<String>>> _loadBotResponses() async {
+  Future<ChatBotMatcher> _loadBotMatcher() async {
     final jsonText = await rootBundle.loadString('lib/api/chat_bot.json');
     final decoded = jsonDecode(jsonText);
     if (decoded is! List) {
@@ -113,46 +119,13 @@ class _HomeScreenState extends State<HomeScreen> {
         throw const FormatException('Input atau response chatbot tidak valid.');
       }
 
-      final key = _normalizeInput(input);
+      final key = ChatBotMatcher.normalize(input);
       if (responses.containsKey(key)) {
         throw FormatException('Input chatbot duplikat: "$input".');
       }
       responses[key] = List<String>.from(options);
     }
-    return responses;
-  }
-
-  List<String>? _findResponseOptions(
-    Map<String, List<String>> responses,
-    String input,
-  ) {
-    final exactMatch = responses[input];
-    if (exactMatch != null) return exactMatch;
-
-    String? bestKey;
-    for (final key in responses.keys) {
-      if (key.startsWith(input) &&
-          (bestKey == null || key.length < bestKey.length)) {
-        bestKey = key;
-      }
-    }
-    if (bestKey != null) return responses[bestKey];
-
-    for (final key in responses.keys) {
-      if (input.startsWith(key) &&
-          (bestKey == null || key.length > bestKey.length)) {
-        bestKey = key;
-      }
-    }
-    return bestKey == null ? null : responses[bestKey];
-  }
-
-  String _normalizeInput(String input) {
-    return input
-        .toLowerCase()
-        .replaceAll(RegExp(r'[.,!?;:]+'), ' ')
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
+    return ChatBotMatcher(responses);
   }
 
   String _currentTime() {
@@ -197,12 +170,22 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  void _toggleThemeMode() {
+    setState(() {
+      _isDarkMode = !_isDarkMode;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final chatBackground = _isDarkMode
+        ? _darkChatBackground
+        : _lightChatBackground;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFECE5DD),
+      backgroundColor: const Color(0xFFF0F0F0),
       appBar: AppBar(
-        backgroundColor: const Color(0xFF075E54),
+        backgroundColor: _headerBackground,
         foregroundColor: Colors.white,
         elevation: 1,
         leadingWidth: 42,
@@ -237,60 +220,91 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+        actions: [
+          IconButton(
+            onPressed: _toggleThemeMode,
+            tooltip: _isDarkMode ? 'Light mode' : 'Dark mode',
+            icon: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              transitionBuilder: (child, animation) =>
+                  FadeTransition(opacity: animation, child: child),
+              child: Icon(
+                _isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                key: ValueKey(_isDarkMode),
+              ),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
           Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
-              itemCount: _messages.length + 1,
-              itemBuilder: (context, index) {
-                if (index == 0) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.only(bottom: 18),
-                      child: DecoratedBox(
-                        decoration: BoxDecoration(
-                          color: Color(0xFFE1F3FB),
-                          borderRadius: BorderRadius.all(Radius.circular(8)),
-                        ),
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 6,
-                          ),
-                          child: Text(
-                            'Hari ini',
-                            style: TextStyle(
-                              color: Color(0xFF53666D),
-                              fontSize: 12,
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              color: chatBackground,
+              child: Column(
+                children: [
+                  Expanded(
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      padding: const EdgeInsets.fromLTRB(12, 18, 12, 12),
+                      itemCount: _messages.length + 1,
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          return const Center(
+                            child: Padding(
+                              padding: EdgeInsets.only(bottom: 18),
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFE1F3FB),
+                                  borderRadius: BorderRadius.all(
+                                    Radius.circular(8),
+                                  ),
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                    vertical: 6,
+                                  ),
+                                  child: Text(
+                                    'Hari ini',
+                                    style: TextStyle(
+                                      color: Color(0xFF53666D),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ),
+                              ),
                             ),
-                          ),
+                          );
+                        }
+                        final message = _messages[index - 1];
+                        return _MessageBubble(message: message);
+                      },
+                    ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Chip(
+                        avatar: Icon(
+                          Icons.lightbulb_outline,
+                          size: 17,
+                          color: Color(0xFF075E54),
+                        ),
+                        label: Text('Apa yang bisa kamu bantu?'),
+                        backgroundColor: Colors.white,
+                        side: BorderSide.none,
+                        labelStyle: TextStyle(
+                          color: Color(0xFF075E54),
+                          fontSize: 13,
                         ),
                       ),
                     ),
-                  );
-                }
-                final message = _messages[index - 1];
-                return _MessageBubble(message: message);
-              },
-            ),
-          ),
-          const Padding(
-            padding: EdgeInsets.fromLTRB(12, 0, 12, 8),
-            child: Align(
-              alignment: Alignment.centerLeft,
-              child: Chip(
-                avatar: Icon(
-                  Icons.lightbulb_outline,
-                  size: 17,
-                  color: Color(0xFF075E54),
-                ),
-                label: Text('Apa yang bisa kamu bantu?'),
-                backgroundColor: Colors.white,
-                side: BorderSide.none,
-                labelStyle: TextStyle(color: Color(0xFF075E54), fontSize: 13),
+                  ),
+                ],
               ),
             ),
           ),
