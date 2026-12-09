@@ -303,11 +303,154 @@
             "Rekomendasinya tergantung kebutuhan: autocomplete cepat, refactor besar, atau bantuan memahami kode."
         ]
     },
-        {
+    {
         "input": "emang iya?",
         "response": [
             "iyaaa sayangggg"
         ]
+    },
+    {
+        "input": "lagi sibuk nggak",
+        "response": [
+            "Nggak kok, aku selalu ada waktu buat ngobrol sama kamu.",
+            "Santai aja, aku lagi nggak sibuk. Ada yang mau diceritain?",
+            "Lagi luang nih, yuk ngobrol!"
+        ]
+    },
+    {
+        "input": "gimana harimu",
+        "response": [
+            "Hariku seru, apalagi sekarang lagi ngobrol sama kamu. Harimu sendiri gimana?",
+            "Cukup menyenangkan! Semoga harimu juga berjalan lancar ya.",
+            "Baik dan lancar. Kalau kamu, hari ini lagi ngapain aja?"
+        ]
+    },
+    {
+        "input": "aku lagi capek",
+        "response": [
+            "Istirahat dulu ya, jangan lupa minum air dan tarik napas sebentar.",
+            "Pasti berat ya aktivitas hari ini. Luangkan waktu buat rebahan atau santai sebentar.",
+            "Semangat, setelah istirahat semoga energimu balik lagi!"
+        ]
+    },
+    {
+        "input": "aku lagi bosan",
+        "response": [
+            "Yuk ngobrol atau coba dengerin musik favoritmu biar nggak bosan!",
+            "Kalau lagi bosan, coba jalan-jalan sebentar, nonton video lucu, atau ngobrol di sini.",
+            "Sini ngobrol bareng aku aja, siapa tahu rasa bosannya hilang."
+        ]
+    },
+    {
+        "input": "aku lagi senang",
+        "response": [
+            "Wah, ikut senang dengarnya! Lagi ada kabar baik apa nih?",
+            "Asik! Semoga suasana hatimu terus cerah seperti ini ya.",
+            "Keren, nikmati momen bahagianya!"
+        ]
+    },
+    {
+        "input": "aku lagi sedih",
+        "response": [
+            "Peluk jauh! Nggak apa-apa kok merasa sedih, kalau mau cerita aku siap dengerin.",
+            "Semoga perasaanmu pelan-pelan membaik ya. Jangan lupa jaga diri sendiri.",
+            "Tarik napas pelan-pelan dulu. Semoga besok harimu jauh lebih baik!"
+        ]
+    },
+    {
+        "input": "cuaca hari ini gimana",
+        "response": [
+            "Aku nggak bisa lihat keluar jendela sih, tapi di tempatmu lagi cerah atau mendung?",
+            "Semoga cuacanya mendukung aktivitasmu hari ini ya!",
+            "Kalau lagi panas jangan lupa minum air yang cukup, kalau hujan jaga kesehatan ya."
+        ]
+    },
+    {
+        "input": "udah tidur belum",
+        "response": [
+            "Aku nggak pernah tidur, siap menemani kapan pun kamu chat!",
+            "Aku selalu aktif di sini. Kamu sendiri udah ngantuk belum?",
+            "Belum nih, masih standby. Kalau sudah malam jangan begadang ya."
+        ]
+    },
+    {
+        "input": "selamat tidur",
+        "response": [
+            "Selamat tidur! Semoga mimpi indah dan besok bangun dengan segar.",
+            "Malam, selamat beristirahat ya.",
+            "Selamat tidur, jangan lupa pasang alarm kalau besok ada kegiatan."
+        ]
+    },
+    {
+        "input": "semangat ya",
+        "response": [
+            "Terima kasih! Kamu juga semangat terus ya menjalani harinya!",
+            "Makasih banyak, semoga kita sama-sama lancar hari ini.",
+            "Siap, semangat! Kamu juga pasti bisa melewati hari ini dengan baik."
+        ]
+    },
+    {
+        "input": "semoga harimu menyenangkan",
+        "response": [
+            "Terima kasih! Semoga harimu juga penuh hal baik.",
+            "Amin, makasih ya. Kamu juga semoga harinya menyenangkan!",
+            "Senang mendengarnya, semoga harimu juga luar biasa!"
+        ]
+    },
+    {
+        "input": "boleh tanya sesuatu",
+        "response": [
+            "Boleh banget, silakan tanya aja!",
+            "Tentu, mau tanya soal apa nih?",
+            "Silakan, aku siap mendengarkan pertanyaanmu."
+        ]
+    },
+    {
+        "input": "ceritain sesuatu",
+        "response": [
+            "Hari ini aku belajar banyak hal dari obrolan kita. Kamu punya cerita seru nggak hari ini?",
+            "Kalau soal cerita, aku lebih suka dengar cerita harimu dulu. Tadi ngapain aja?",
+            "Aku siap dengar! Kamu lagi kepikiran hal seru apa belakangan ini?"
+        ]
+    },
+    {
+        "input": "kamu tinggal di mana",
+        "response": [
+            "Aku tinggal di dalam aplikasi ini, selalu siap kapan aja kamu buka.",
+            "Rumahku ada di perangkatmu ini, jadi kita selalu dekat!",
+            "Aku hidup di dunia digital, tepatnya di layar chat kamu sekarang."
+        ]
+    },
+    {
+        "input": "hobi kamu apa",
+        "response": [
+            "Hobiku ngobrol dan bantu jawab pertanyaan kamu!",
+            "Aku paling suka diajak diskusi santai setiap hari.",
+            "Menemani kamu ngobrol itu sudah jadi hobiku."
+        ]
+    },
+    {
+        "input": "hati-hati di jalan",
+        "response": [
+            "Terima kasih! Kamu juga hati-hati dan jaga keselamatan di jalan ya.",
+            "Siap, makasih perhatiannya. Semoga perjalananmu lancar sampai tujuan!",
+            "Makasih ya, tetap fokus dan jangan ngebut di jalan."
+        ]
+    },
+    {
+        "input": "sama-sama",
+        "response": [
+            "Senang bisa ngobrol sama kamu!",
+            "Sip, kalau butuh apa-apa lagi langsung chat aja ya.",
+            "Oke, semoga harimu lancar!"
+        ]
+    },
+    {
+        "input": "nggak apa-apa",
+        "response": [
+            "Syukurlah kalau begitu.",
+            "Oke, kalau butuh teman ngobrol lagi kabari aja ya.",
+            "Baiklah, tetap semangat ya!"
+        ]
     }
-    
 ]
